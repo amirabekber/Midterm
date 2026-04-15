@@ -1,0 +1,759 @@
+:root {
+  --red: #e50914;
+  --black: #0d0d0d;
+  --yellow: #f5c518;
+  --white: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background: var(--black);
+  color: var(--white);
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: #111;
+  position: sticky;
+  top: 0;
+}
+
+.logo {
+  color: var(--yellow);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* NAV */
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--red);
+}
+
+/* ===================== HERO (ИСПРАВЛЕНО) ===================== */
+
+.hero {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  /* 🔥 ЯРКИЙ КИНОШНЫЙ ГРАДИЕНТ */
+  background: linear-gradient(
+    135deg,
+    #ff0000,
+    #0d0d0d,
+    #f5c518
+  );
+
+  position: relative;
+}
+
+/* контент поверх */
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: 80px;
+  color: #f5c518;
+  text-shadow: 0 0 25px #ff0000;
+  margin: 0;
+}
+
+.hero p {
+  color: white;
+  font-size: 22px;
+  margin-top: 10px;
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 20px;
+  padding: 12px 25px;
+  font-size: 18px;
+  background: var(--red);
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: var(--yellow);
+  color: black;
+  transform: scale(1.05);
+}
+
+/* MOVIE CARDS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 40px;
+}
+
+.card {
+  background: #1a1a1a;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* STARS */
+.stars {
+  color: var(--yellow);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #111;
+  margin-top: 40px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  header {
+    flex-direction: column;
+  }
+
+  .hero h1 {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+}
+
+/* SLIDER */
+.slider-box {
+  position: relative;
+}
+
+.slide {
+  display: none;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.slide.active {
+  display: grid;
+}
+
+.new-movies {
+  text-align: center;
+  padding: 40px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================= CONTACT PAGE ================= */
+
+.contact-page {
+  padding: 40px;
+}
+
+/* HERO */
+.contact-hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.contact-hero h1 {
+  font-size: 50px;
+  color: var(--yellow);
+  text-shadow: 0 0 20px var(--red);
+}
+
+.contact-hero p {
+  color: #ccc;
+}
+
+/* LAYOUT (GRID) */
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+/* FORM */
+.contact-form {
+  background: #1a1a1a;
+  padding: 25px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  margin-top: 10px;
+  margin-bottom: 5px;
+  color: var(--yellow);
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  background: #111;
+  color: white;
+  border: 1px solid #333;
+}
+
+/* focus effect */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border: 1px solid var(--red);
+  box-shadow: 0 0 10px var(--red);
+}
+
+/* INFO BOX */
+.contact-info {
+  background: linear-gradient(135deg, #000, #1a1a1a, #e50914);
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.contact-info h2 {
+  color: var(--yellow);
+}
+
+.info-box {
+  margin-top: 20px;
+  padding: 15px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 10px;
+}
+
+
+
+/* HOVER EFFECT */
+.contact-form button:hover {
+  transform: scale(1.05);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-hero h1 {
+    font-size: 35px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+/* --- Заголовки (Bebas Neue для кино-стиля) --- */
+h1, h2 {
+  font-family: 'Bebas Neue', cursive;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.page-title {
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  text-align: center;
+  margin: 60px 0;
+  text-shadow: 0 0 15px rgba(229, 9, 20, 0.4);
+}
+
+.page-title span {
+  color: var(--primary-red);
+}
+
+/* --- Карточки Отзывов (Glassmorphism) --- */
+.review-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(15px); /* Эффект матового стекла */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 40px;
+  height: 100%;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Анимация при наведении — то, что нужно для "максималки" */
+.review-card:hover {
+  transform: translateY(-15px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--primary-red);
+  box-shadow: 0 15px 35px rgba(229, 9, 20, 0.3);
+}
+
+/* Рейтинг и иконки */
+.rating {
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+
+.review-content {
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #e0e0e0;
+  margin-bottom: 30px;
+  flex-grow: 1;
+}
+
+/* Инфо о критике */
+.critic-meta {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+}
+
+.critic-name {
+  font-weight: 700;
+  color: var(--primary-red);
+  font-size: 1.15rem;
+  display: block;
+}
+
+.critic-role {
+  font-size: 0.85rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- Адаптивность (Критерии RWD) --- */
+@media (max-width: 768px) {
+  .page-title { font-size: 3.5rem; }
+  .review-card { padding: 25px; }
+}
+
+/* Кастомный скроллбар для красоты */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--deep-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-red);
+  border-radius: 10px;
+}
+
+
+
+
+
+/* ================= MOVIES PAGE ================= */
+
+.movies-page {
+  padding: 40px;
+}
+
+/* HERO */
+.movies-hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.movies-hero h1 {
+  font-size: 50px;
+  color: var(--yellow);
+  text-shadow: 0 0 20px var(--red);
+}
+
+.movies-hero p {
+  color: #ccc;
+}
+
+/* FILTER BUTTONS */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  padding: 10px 15px;
+  border: none;
+  cursor: pointer;
+  background: #1a1a1a;
+  color: white;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.filters button:hover {
+  background: var(--red);
+  transform: scale(1.1);
+}
+
+/* GRID */
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* CARD */
+.movie-card {
+  background: #1a1a1a;
+  padding: 10px;
+  border-radius: 12px;
+  transition: 0.3s;
+  overflow: hidden;
+}
+
+.movie-card img {
+  width: 100%;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+/* hover effect */
+.movie-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(229, 9, 20, 0.5);
+}
+
+.movie-card:hover img {
+  transform: scale(1.1);
+}
+
+.movie-card h3 {
+  margin: 10px 0 5px;
+}
+
+/* STARS */
+.stars {
+  color: var(--yellow);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .movies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .movies-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .movies-hero h1 {
+    font-size: 30px;
+  }
+}
+
+
+
+
+
+
+
+
+body {
+    background-color: var(--black);
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Эффектное появление контента */
+main {
+    animation: fadeIn 1.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Заголовки */
+h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.text-red {
+    color: var(--red);
+}
+
+/* Стилизация текста */
+p.lead {
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: #ffffff;
+    border-left: 4px solid var(--red);
+    padding-left: 20px;
+    margin-bottom: 30px;
+}
+
+p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* Карточки миссии и ценностей */
+.about-card {
+    background: var(--card-gray);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 35px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    height: 100%;
+}
+
+.about-card:hover {
+    background: #1a1a1a;
+    border-color: var(--red);
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(229, 9, 20, 0.2);
+}
+
+.about-card h4 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+/* Статистика (Цифры) */
+.stat-box {
+    padding: 40px 20px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #0a0a0a, #141414);
+}
+
+.stat-number {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 4.5rem;
+    line-height: 1;
+    background: linear-gradient(to bottom, #fff, var(--red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--red);
+}
+
+/* Кнопка "На главную" */
+.back-btn {
+    text-decoration: none;
+    background: var(--red);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    display: inline-block;
+    border: 2px solid var(--red);
+}
+
+.back-btn:hover {
+    background: transparent;
+    color: var(--red);
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.4);
+}
+
+/* Адаптивность для мобилок (Task 0) */
+@media (max-width: 992px) {
+    .about-hero { height: 40vh; }
+    h2 { font-size: 2.8rem; }
+    .stat-number { font-size: 3.5rem; }
+}
+
+
+.movie-table-section {
+  padding: 60px 20px;
+  text-align: center;
+  background: linear-gradient(180deg, #0d0d0d, #111);
+}
+
+.table-title {
+  font-size: 32px;
+  color: #f5c518;
+  margin-bottom: 25px;
+  text-shadow: 0 0 15px rgba(245, 197, 24, 0.3);
+}
+
+/* wrapper for scroll on mobile */
+.table-wrapper {
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* TABLE */
+.movie-table {
+  width: 90%;
+  max-width: 900px;
+  border-collapse: collapse;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* HEADER */
+.movie-table thead {
+  background: linear-gradient(90deg, #e50914, #b00610);
+}
+
+.movie-table th {
+  padding: 16px;
+  color: white;
+  font-size: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ROWS */
+.movie-table td {
+  padding: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: #ddd;
+  transition: 0.3s;
+}
+
+/* hover row effect */
+.movie-table tr:hover {
+  background: rgba(229, 9, 20, 0.1);
+  transform: scale(1.01);
+}
+
+/* zebra effect */
+.movie-table tr:nth-child(even) {
+  background: rgba(255,255,255,0.03);
+}
+
+/* ratings highlight */
+.rating-high {
+  color: #f5c518;
+  font-weight: bold;
+}
+
+.rating-top {
+  color: #00ff88;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(0,255,136,0.4);
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  .movie-table {
+    width: 100%;
+  }
+
+  .table-title {
+    font-size: 24px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav a {
+    display: block;
+    margin: 10px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav a {
+    display: block;
+    margin: 10px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .movies-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .slide {
+    grid-template-columns: 1fr;
+  }
+}

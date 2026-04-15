@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MovieHub</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🍿 MovieHub</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="movies.html">Movies</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <h1>🍿 MovieHub</h1>
+    <p>Watch the latest movies, ratings and trailers ⭐</p>
+
+    <button class="btn">🎬 Watch Now</button>
+
+  </div>
+
+</section>
+
+<section class="new-movies">
+    <div class="container">
+  <section class="new-movies">
+
+  <h2>🎬 New Movies</h2>
+  <p>Latest releases you should watch this week ⭐</p>
+
+  <section class="new-movies">
+
+<section class="new-movies">
+      </section>
+</div>
+
+ 
+
+  <div class="slider-box">
+
+    <!-- PAGE 1 -->
+    <div class="slide active">
+      <div class="card">
+        <img src="2392.jpg">
+        <h3>Project Hail Mary</h3>
+        <p class="stars">⭐⭐⭐⭐✨ 8,4 </p>
+      </div>
+
+      <div class="card">
+        <img src="88.jpg">
+        <h3>Housemaid</h3>
+        <p class="stars">⭐⭐⭐✨✨7.6</p>
+      </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="slide">
+      <div class="card">
+        <img src="77.jpg">
+        <h3> Avatar: Fire and Ash</h3>
+        <p class="stars">⭐⭐⭐⭐⭐</p>
+      </div>
+
+      <div class="card">
+        <img src="55.jpg">
+        <h3>Ready or not</h3>
+        <p class="stars">⭐⭐⭐✨✨ 6.5</p>
+      </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="slide">
+      <div class="card">
+        <img src="75.jpg">
+        <h3>Our Fault</h3>
+        <p class="stars">⭐⭐⭐✨✨7.0</p>
+      </div>
+
+      <div class="card">
+        <img src="8888.jpg">
+        <h3>Zootopia 2</h3>
+        <p class="stars">⭐⭐⭐✨✨7.8</p>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="nextSlide()">Next ➡</button>
+
+</section>
+</section>
+
+<footer>
+  © 2026 MovieHub | Made with 🍿 and ⭐
+</footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+let current = 0;
+
+const slides = document.querySelectorAll(".slide");
+
+function nextSlide() {
+  slides[current].classList.remove("active");
+
+  current = (current + 1) % slides.length;
+
+  slides[current].classList.add("active");
+}
+</script>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movies - MovieHub</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= MOVIE CARD ================= */
+    .movie-card {
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .movie-card:hover {
+      transform: scale(1.05);
+    }
+
+    /* ================= POPUP BACKDROP ================= */
+    .popup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    /* ================= POPUP BOX ================= */
+    .popup-content {
+      width: 700px;
+      max-width: 90%;
+      background: #111;
+      border-radius: 20px;
+      display: flex;
+      overflow: hidden;
+      animation: pop 0.3s ease;
+      border: 2px solid #f5c518;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* LEFT IMAGE */
+    .popup-img {
+      width: 40%;
+    }
+
+    .popup-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* RIGHT INFO */
+    .popup-info {
+      padding: 20px;
+      color: white;
+      width: 60%;
+      position: relative;
+    }
+
+    .popup-info h2 {
+      color: #f5c518;
+      margin-bottom: 10px;
+    }
+
+    .meta {
+      color: #aaa;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #ddd;
+      margin-bottom: 15px;
+    }
+
+    .rating {
+      color: #f5c518;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    /* CLOSE BUTTON */
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 22px;
+      cursor: pointer;
+      color: #f5c518;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      .popup-content {
+        flex-direction: column;
+      }
+
+      .popup-img, .popup-info {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🍿 MovieHub</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="movies.html">Movies</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="movies-page">
+
+  <section class="movies-hero">
+    
+    <h1>🎬 Movies Collection</h1>
+    <p>Explore top movies, ratings and trailers ⭐</p>
+  </section>
+<div class="container">
+  <div class="row g-4">
+  <section class="movies-grid">
+
+    <div class="movie-card"
+      onclick="openMovie('Uncharted','4141.jpg','Adventure / Action','7.8','Treasure hunting adventure full of action and mystery.')">
+      <img src="4141.jpg">
+      <h3>Uncharted</h3>
+      <p class="stars">⭐⭐⭐✨✨ 8.0</p>
+    </div>
+
+    <div class="movie-card"
+      onclick="openMovie('GOAT','goat.jpg','Sports / Drama','7.4','A story about ambition, discipline and becoming the greatest.')">
+      <img src="goat.jpg">
+      <h3>GOAT</h3>
+      <p class="stars">⭐⭐⭐✨✨ 7.4</p>
+    </div>
+
+    <div class="movie-card"
+      onclick="openMovie('The Hangover','mal.jpg','Comedy','7.9','A wild night in Las Vegas that goes completely wrong.')">
+      <img src="mal.jpg">
+      <h3>The Hangover</h3>
+      <p class="stars">⭐⭐⭐⭐✨ 7.9</p>
+    </div>
+
+    <div class="movie-card"
+      onclick="openMovie('Cars','7777.jpg','Animation / Family','8.0','A racing car learns the meaning of friendship.')">
+      <img src="7777.jpg">
+      <h3>Cars</h3>
+      <p class="stars">⭐⭐⭐⭐✨ 8.0</p>
+    </div>
+
+    <div class="movie-card"
+      onclick="openMovie('Home Alone','IMG_4293.JPG','Comedy / Family','9.6','A boy defends his home from burglars during Christmas.')">
+      <img src="IMG_4293.JPG">
+      <h3>Home Alone</h3>
+      <p class="stars">⭐⭐⭐⭐⭐ 9.6</p>
+    </div>
+
+    <div class="movie-card"
+      onclick="openMovie('The Holiday','IMG_4294.JPG','Romance','9.0','Two women swap homes and find unexpected love.')">
+      <img src="IMG_4294.JPG">
+      <h3>The Holiday</h3>
+      <p class="stars">⭐⭐⭐⭐ 9.0</p>
+    </div>
+
+    <div class="movie-card"
+      onclick="openMovie('Pirates of the Caribbean','IMG_4295.JPG','Adventure','8.0','Pirates search for treasure across the seas.')">
+      <img src="IMG_4295.JPG">
+      <h3>Pirates of the Caribbean</h3>
+      <p class="stars">⭐⭐⭐⭐⭐ 8.0</p>
+    </div>
+
+    <div class="movie-card"
+      onclick="openMovie('Twilight','IMG_4296.JPG','Fantasy / Romance','7.5','A love story between a human and a vampire.')">
+      <img src="IMG_4296.JPG">
+      <h3>Twilight</h3>
+      <p class="stars">⭐⭐⭐⭐ 7.5</p>
+    </div>
+
+    <div class="movie-card"
+      onclick="openMovie('Grinch','IMG_4297.JPG','Comedy / Family','7.8','A grumpy creature tries to steal Christmas.')">
+      <img src="IMG_4297.JPG">
+      <h3>Grinch</h3>
+      <p class="stars">⭐⭐⭐⭐⭐ 7.8</p>
+    </div>
+
+    <div class="movie-card"
+      onclick="openMovie('Bridgerton','IMG_4298.JPG','Drama / Romance','8.7','Love and scandals in high society.')">
+      <img src="IMG_4298.JPG">
+      <h3>Bridgerton</h3>
+      <p class="stars">⭐⭐⭐⭐ 8.7</p>
+    </div>
+
+    <div class="movie-card"
+      onclick="openMovie('1+1','IMG_4299.JPG','Drama','9.0','A touching friendship between two very different people.')">
+      <img src="IMG_4299.JPG">
+      <h3>1+1</h3>
+      <p class="stars">⭐⭐⭐⭐⭐ 9.0</p>
+    </div>
+
+    <div class="movie-card"
+      onclick="openMovie('Alice in Wonderland','IMG_4300.JPG','Fantasy','7.5','A girl enters a magical world full of strange creatures.')">
+      <img src="IMG_4300.JPG">
+      <h3>Alice in Wonderland</h3>
+      <p class="stars">⭐⭐⭐ 7.5</p>
+    </div>
+      </div>
+</div>
+
+  </section>
+</main>
+
+<!-- POPUP -->
+<div class="popup" id="popup" onclick="closeMovie(event)">
+  <div class="popup-content" onclick="event.stopPropagation()">
+
+    <div class="popup-img">
+      <img id="popup-img">
+    </div>
+
+    <div class="popup-info">
+      <span class="close" onclick="closeMovie()">&times;</span>
+
+      <h2 id="popup-title"></h2>
+      <div class="meta" id="popup-genre"></div>
+      <div class="rating" id="popup-rating"></div>
+      <p class="desc" id="popup-desc"></p>
+    </div>
+
+  </div>
+</div>
+
+
+<section class="movie-table-section">
+
+  <h2 class="table-title">📊 Movie Ratings Comparison</h2>
+
+  <div class="table-wrapper">
+    <table class="movie-table">
+
+      <thead>
+        <tr>
+          <th>🎬 Movie</th>
+          <th>🎭 Genre</th>
+          <th>⭐ Rating</th>
+          <th>📅 Year</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Uncharted</td>
+          <td>Action / Adventure</td>
+          <td class="rating-high">8.0</td>
+          <td>2022</td>
+        </tr>
+
+        <tr>
+          <td>Cars</td>
+          <td>Animation</td>
+          <td class="rating-high">8.0</td>
+          <td>2006</td>
+        </tr>
+
+        <tr>
+          <td>Home Alone</td>
+          <td>Comedy / Family</td>
+          <td class="rating-top">9.6</td>
+          <td>1990</td>
+        </tr>
+
+        <tr>
+          <td>The Hangover</td>
+          <td>Comedy</td>
+          <td>7.9</td>
+          <td>2009</td>
+        </tr>
+
+        <tr>
+          <td>Twilight</td>
+          <td>Romance / Fantasy</td>
+          <td>7.5</td>
+          <td>2008</td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+</section>
+<footer>
+  © 2026 MovieHub | Made with 🍿 and ⭐
+</footer>
+
+<script>
+function openMovie(title, img, genre, rating, desc) {
+  document.getElementById("popup").style.display = "flex";
+  document.getElementById("popup-title").innerText = title;
+  document.getElementById("popup-img").src = img;
+  document.getElementById("popup-genre").innerText = "🎭 " + genre;
+  document.getElementById("popup-rating").innerText = "⭐ " + rating + "/10";
+  document.getElementById("popup-desc").innerText = desc;
+}
+
+function closeMovie() {
+  document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
